@@ -31,6 +31,16 @@ Restaurants can use one mode per venue or combine them:
 - A **username and password** to log in to the terminals, plus a **4-digit PIN** for each staff member (usually the same as their POS PIN)
 - Access to the **TablePay Hub**, the web dashboard (the URL is sent by email after signup)
 
+### How to activate the integration module and get the integration token
+
+Do this before the technical setup meeting. The integration module and the token are managed by the POS provider, not by TablePay, so the restaurant requests them directly:
+
+1. **Contact your POS distributor** and ask them to activate the integration module. Depending on your current POS subscription, the distributor may charge an extra fee for it.
+2. **Ask the distributor for the integration token** at the same time. The distributor owns this process and can generate it for you.
+3. **If you already have the module active,** you can find the token yourself: on the POS server, open the POS services, go to the module integrations, and look for the API / HTTP token field.
+
+Keep the token ready for the first meeting. The TablePay team needs it to connect the POS.
+
 ## 4. From signup to the first live payment
 
 Onboarding happens in two meetings.

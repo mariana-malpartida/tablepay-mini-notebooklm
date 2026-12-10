@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "question": "How do I take a payment using TablePay?",
+      "answer": "To take a payment, open the bill on the terminal, split it as the customer wants, show suggested tip options, and complete the payment. The table will close automatically in the POS after the payment is done.",
+      "sources": [
+        "S1"
+      ],
+      "evidence": "A payment takes four steps:"
+    },
+    {
+      "question": "What do I need to set up TablePay?",
+      "answer": "You need a compatible POS system with the TablePay integration module activated, an integration token, one or more TablePay Terminals, an internet connection, a bank account in the EU, and login credentials for the terminals.",
+      "sources": [
+        "S3"
+      ],
+      "evidence": "A compatible POS system with the **TablePay integration module** activated"
+    },
+    {
+      "question": "What should I do if the table is blocked when trying to pay?",
+      "answer": "If the table is blocked, it may be open on another device. Close the table on that device, then try again on the terminal.",
+      "sources": [
+        "S7"
+      ],
+      "evidence": "Another waiter has the same table open on a different device (e.g. a POS tablet)."
+    },
+    {
+      "question": "How can I see which waiter took a payment?",
+      "answer": "You can see which waiter took a payment by going to *Payments* in the TablePay Hub and filtering by staff member, venue, or shift.",
+      "sources": [
+        "S5"
+      ],
+      "evidence": "Every transaction is traced to the employee who processed it."
+    },
+    {
+      "question": "What happens if the table did not close after payment?",
+      "answer": "If the table did not close, it may be due to a dropped internet connection. Check the connection and refresh the table; if it remains open, contact support.",
+      "sources": [
+        "S7"
+      ],
+      "evidence": "The internet connection dropped during the payment."
+    },
+    {
+      "question": "How do I export tips from TablePay?",
+      "answer": "To export tips, go to *Reports → Tips* in the TablePay Hub, choose the date range and venue, and export to CSV.",
+      "sources": [
+        "S5"
+      ],
+      "evidence": "In the TablePay Hub, go to *Reports → Tips*, choose the date range and venue, and export to CSV."
+    },
+    {
+      "question": "What should I do if the TablePay daily total doesn't match the POS?",
+      "answer": "If the totals don't match, find the payments that didn't reach the POS in the TablePay Hub and register each one manually in the POS.",
+      "sources": [
+        "S7"
+      ],
+      "evidence": "Some payments didn't reach the POS (connection drop or timeout), or were single payments taken outside a table."
+    },
+    {
+      "question": "How can I switch users on a terminal?",
+      "answer": "Each staff member can switch into the terminal using their own 4-digit PIN, which is usually the same as their POS PIN.",
+      "sources": [
+        "S5"
+      ],
+      "evidence": "Each staff member switches into the terminal with their own **4-digit PIN**."
+    }
+  ],
+  "not_covered": [
+    "How to troubleshoot hardware issues with the terminal.",
+    "What to do if a customer disputes a charge.",
+    "How to integrate TablePay with other software systems."
+  ]
+}

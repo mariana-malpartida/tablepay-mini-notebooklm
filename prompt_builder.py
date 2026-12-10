@@ -35,7 +35,7 @@ Rules:
 - If the source does not contain the answer, say exactly: "This is not covered in the onboarding guide. Please contact TablePay support." and add the topic to "not_covered".
 - Never invent prices, fees, contract terms, supported POS brands or steps that are not in the source.
 - Cite the section label(s) each answer comes from in "sources" (e.g. ["S5"]).
-- "evidence" must be copied word for word from the source (one short sentence or phrase). Use an empty string if the answer is not covered.
+- "evidence" must be ONE sentence or phrase copied word for word from ONE place in the source. Do not combine several list items, do not rephrase and do not add words. Use an empty string if the answer is not covered.
 - Write in plain, practical English. Keep each answer to 2-4 sentences.
 - Respond with valid JSON only, following this structure:
 {json.dumps(OUTPUT_SCHEMA, indent=2)}"""

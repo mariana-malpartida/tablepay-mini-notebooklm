@@ -9,6 +9,7 @@ Error cases handled here (from the project brief):
 
 import json
 import os
+import re
 
 import openai
 from dotenv import load_dotenv
@@ -98,18 +99,37 @@ def validate_response(raw: str) -> dict:
     return data
 
 
+def normalize(text: str) -> str:
+    """Make text comparable: ignore markdown symbols, list markers, quotes, case and spacing.
+
+    The LLM often drops formatting when quoting (bold, italics, bullets, table pipes),
+    so we compare the words, not the markdown.
+    """
+    text = re.sub(r"[*_`>#]", "", text)                         # markdown symbols
+    text = text.replace("|", " ")                                # table separators
+    text = re.sub(r"[\"“”‘’]", "", text)                         # quote marks
+    text = re.sub(r"^\s*(-|\d+\.)\s+", "", text, flags=re.M)    # list markers at line start
+    text = re.sub(r"\s-\s", " ", text)                           # list items joined in one line
+    text = re.sub(r"\s+", " ", text)                             # line breaks and extra spaces
+    text = re.sub(r"\s+([,.;:!?)])", r"\1", text)                # no space before punctuation
+    return text.strip().lower().rstrip(".").strip()
+
+
 def check_evidence(data: dict, source_text: str) -> list[str]:
     """Grounding check: verify each evidence quote really appears in the source.
 
     Returns a list of warnings (empty list = every quote was found).
-    Markdown bold (**) is ignored because the LLM often drops it when quoting.
+    A quote with "..." is split, and every part must appear in the source.
     """
-    clean_source = source_text.replace("**", "")
+    clean_source = normalize(source_text)
     warnings = []
     for i, item in enumerate(data["items"], start=1):
-        quote = item["evidence"].replace("**", "").strip()
-        if quote and quote not in clean_source:
-            warnings.append(f"Item {i}: evidence quote not found word for word in the source.")
+        quote = item["evidence"].strip()
+        if not quote:
+            continue
+        parts = [normalize(p) for p in re.split(r"\.\.\.|…", quote) if normalize(p)]
+        if not all(part in clean_source for part in parts):
+            warnings.append(f"Item {i}: evidence not found in the source: \"{quote}\"")
     return warnings
 
 
@@ -130,4 +150,3 @@ if __name__ == "__main__":
         print("\nGrounding check:", "all evidence found in source" if not warnings else warnings)
     except (LLMError, OutputFormatError) as error:
         print(f"Error: {error}")
-        
