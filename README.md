@@ -183,6 +183,3 @@ tablepay-mini-notebooklm/
 └── .env.example
 ```
 
----
-
-Built by **Mariana Malpartida** as part of the Ironhack AI Consulting & Integrations bootcamp.
